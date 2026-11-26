@@ -13,6 +13,6 @@ LOG="$HOME/.config/thehedge/dispatch.log"
 export OPENAI_MODEL="${OPENAI_MODEL:-gpt-5.1}"
 
 echo "===== $(date) =====" >> "$LOG"
-cd "$HOME/Documents/Projects/thehedge" || { echo "cd failed" >> "$LOG"; exit 1; }
+cd "$(dirname "$0")/.." || { echo "cd failed" >> "$LOG"; exit 1; }
 /opt/homebrew/bin/python3 scripts/dispatch.py --publish >> "$LOG" 2>&1
 echo "exit: $?" >> "$LOG"
